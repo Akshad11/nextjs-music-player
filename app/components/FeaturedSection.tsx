@@ -1,5 +1,5 @@
 import React from 'react'
-import { Song } from './RecentSongsCard'
+import { Song } from '../types/songs';
 
 interface FeaturedSectionProps {
     song?: Song;

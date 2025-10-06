@@ -1,16 +1,7 @@
 import React from "react";
+import { Song } from "../types/songs";
 
-export interface Song {
-    title: string;
-    artist: string;
-    album: string;
-    genre: string;
-    duration: string;
-    track_number: number;
-    year: number;
-    cover_image: string;
-    file_url: string;
-}
+
 
 interface RecentSongsCardProps {
     song: Song;

@@ -3,8 +3,10 @@
 import { Heart, Play } from "lucide-react";
 import React, { useState } from "react";
 import { FaHeart, FaEllipsisH } from "react-icons/fa";
+import { Song } from "../types/songs";
 
-export interface Song {
+
+export interface TempSong {
     title: string;
     artist: string;
     cover_image: string;
@@ -13,14 +15,17 @@ export interface Song {
 
 interface SongCardProps {
     song: Song;
+    onSongClick: (song: Song) => void;
 }
 
-const SongCard: React.FC<SongCardProps> = ({ song }) => {
+const SongCard: React.FC<SongCardProps> = ({ song, onSongClick }) => {
     const [liked, setLiked] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
-        <div className="p-2 pr-10 w-full hover:bg-gray-800 rounded-lg shadow-md hover:shadow-lg flex items-center gap-4 transition-shadow relative">
+        <div className="p-2 pr-10 w-full hover:bg-gray-800 rounded-lg shadow-md hover:shadow-lg flex items-center gap-4 transition-shadow relative"
+            onClick={() => onSongClick(song)}
+        >
             <img
                 src={song.cover_image}
                 alt={song.title}

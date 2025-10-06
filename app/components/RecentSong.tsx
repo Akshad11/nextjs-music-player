@@ -1,11 +1,22 @@
 import React from 'react'
-import RecentSongsCard, { Song } from './RecentSongsCard';
+import { useAuth } from '../context/AuthContext';
+import { Song } from '../types/songs';
+import RecentSongsCard from './RecentSongsCard';
 
 interface RecentSongProps {
     songs?: Song[];
 }
 
 function RecentSong({ songs = [] }: RecentSongProps) {
+    const { user, session } = useAuth();
+
+    if (!user) {
+        return (
+            <div className="min-w-full">
+                <p className="text-gray-400">Please log in to see your recently played songs.</p>
+            </div>
+        );
+    }
 
     return (
         <div className="min-w-full">

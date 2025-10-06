@@ -1,12 +1,14 @@
 import React from 'react'
-import SongCard from './SongCard'
-import { Song } from './RecentSongsCard';
+import SongCard from './SongCard';
+import { Song } from '../types/songs';
+
 
 interface SongListProps {
     filteredList?: Song[];
+    onSongClick: (song: Song) => void;
 }
 
-function SongsList({ filteredList }: SongListProps) {
+function SongsList({ filteredList, onSongClick }: SongListProps) {
 
     const songs: Song[] = filteredList ? filteredList : [];
     return (
@@ -15,7 +17,7 @@ function SongsList({ filteredList }: SongListProps) {
             {songs.length > 0 ? (
                 <div>
                     {songs.map((song, index) => (
-                        <SongCard key={index} song={song} />
+                        <SongCard key={index} song={song} onSongClick={() => onSongClick(song)} />
                     ))}
                 </div>
             ) : (
